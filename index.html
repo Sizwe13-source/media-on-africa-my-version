@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media On Africa | Leading Tech Solutions in Johannesburg</title>
+    <meta
+      name="description"
+      content="Media On Africa - Johannesburg's premier technology partner offering web development, AI solutions, cloud services, and digital transformation."
+    />
+    <meta
+      name="keywords"
+      content="Johannesburg tech company, web development South Africa, AI solutions Africa, digital transformation Johannesburg"
+    />
+    <meta name="author" content="Media On Africa" />
+    <meta
+      property="og:title"
+      content="Media On Africa | Leading Tech Solutions in Johannesburg"
+    />
+    <meta
+      property="og:description"
+      content="Johannesburg's premier technology partner offering web development, AI solutions, and digital transformation across Africa."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mediaonafrica.com" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Critical CSS (Above-the-fold) -->
+    <style>
+      /* === CRITICAL CSS - LOADS FIRST === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: #F5EDE3;
+        color: white;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Loading Screen */
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0a0a16;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+
+      .loader {
+        width: 60px;
+        height: 60px;
+        border: 3px solid #D7B8A6;
+        border-top: 3px solid #7A1E2C;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+
+      .loading-text {
+        color: #7A1E2C;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Navigation */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(10, 10, 22, 0.95);
+        z-index: 1000;
+        border-bottom: 1px solid #D7B8A6;
+        transition: all 0.3s ease;
+      }
+
+      .nav-logo {
+        font-size: 24px;
+        font-weight: bold;
+        background: linear-gradient(45deg, #7A1E2C, #2E2E2E);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: #7A1E2C;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #7A1E2C;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero h1 {
+        font-size: 4.5rem;
+        margin-bottom: 20px;
+        color: #7A1E2C;
+        background: linear-gradient(45deg, #7A1E2C, #D7B8A6, #2E2E2E);
+        -webkit-background-clip: text;f00f
+        -webkit-text-fill-color: transparent;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 20px #7A1E2C;
+        }
+        to {
+          text-shadow: 0 0 30px #7A1E2C,
+            0 0 40px #2E2E2E;
+        }
+      }
+
+      .tagline {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #7A1E2C;
+        font-weight: 300;
+        letter-spacing: 3px;
+      }
+
+      .hero-description {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        max-width: 600px;
+        opacity: 0.9;
+      }
+
+      .cta-button {
+        padding: 15px 30px;
+        background: linear-gradient(45deg, #7A1E2C, #2E2E2E);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px #7A1E2C;
+      }
+
+      /* Basic responsive */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 15px 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: block;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loader"></div>
+      <div class="loading-text">MEDIA ON AFRICA</div>
+    </div>
+
+    <!-- 3D Background -->
+    <div id="three-bg"></div>
+
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</div>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget" onclick="openChat()">
+      <span>💬</span> Discuss Project
+    </div>
+
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Floating Elements -->
+    <div class="floating-element" style="top: 20%; left: 10%">{" }</div>
+    <div
+      class="floating-element"
+      style="top: 60%; right: 15%; animation-delay: 1s"
+    >
+      {"< />"}
+    </div>
+    <div
+      class="floating-element"
+      style="top: 80%; left: 20%; animation-delay: 2s"
+    >
+      AI
+    </div>
+    <div
+      class="floating-element"
+      style="top: 30%; right: 10%; animation-delay: 3s"
+    >
+      DATA
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="nav-logo">MEDIA ON AFRICA</div>
+      <button
+        class="mobile-menu-btn"
+        onclick="toggleMobileMenu()"
+        aria-label="Toggle menu"
+      >
+        ☰
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#tech">Tech Stack</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <h1 class="fade-in">MEDIA ON AFRICA</h1>
+        <p class="tagline fade-in">
+          TECH • INNOVATION • DIGITAL TRANSFORMATION
+        </p>
+        <p class="hero-description fade-in">
+          Johannesburg's premier technology partner, delivering cutting-edge
+          digital solutions that drive growth and innovation across Africa.
+        </p>
+        <button
+          class="cta-button fade-in"
+          onclick="scrollToSection('services')"
+        >
+          Explore Our Services
+        </button>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section">
+        <div class="container">
+          <h2 class="section-title">Who We Are</h2>
+          <div class="about-content">
+            <p class="about-text fade-in">
+              Media On Africa is a Johannesburg-based technology innovator
+              dedicated to transforming businesses through cutting-edge digital
+              solutions. We combine global technological expertise with deep
+              understanding of African market dynamics to deliver solutions that
+              drive real growth and innovation.
+            </p>
+            <div class="mission-vision">
+              <div class="mission-card fade-in">
+                <h3>Our Mission</h3>
+                <p>
+                  To empower African businesses with transformative technology
+                  solutions that drive growth, efficiency, and competitive
+                  advantage in the digital age.
+                </p>
+              </div>
+              <div class="vision-card fade-in">
+                <h3>Our Vision</h3>
+                <p>
+                  To be Africa's leading technology partner, recognized for
+                  innovation, excellence, and our commitment to driving digital
+                  transformation across the continent.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="section">
+        <div class="container">
+          <h2 class="section-title">Our Services</h2>
+          <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card fade-in">
+              <div class="service-icon">🎯</div>
+              <h3>Digital Strategy & Consulting</h3>
+              <p class="service-description">
+                Comprehensive digital transformation roadmaps tailored to your
+                business objectives and market position.
+              </p>
+              <ul class="service-features">
+                <li>Digital Transformation Planning</li>
+                <li>Technology Roadmapping</li>
+                <li>Market Analysis & Positioning</li>
+              </ul>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card fade-in">
+              <div class="service-icon">💻</div>
+              <h3>Web & App Development</h3>
+              <p class="service-description">
+                Custom web applications and mobile solutions built with
+                cutting-edge technologies and best practices.
+              </p>
+              <ul class="service-features">
+                <li>Responsive Web Applications</li>
+                <li>Progressive Web Apps (PWA)</li>
+                <li>E-commerce Platforms</li>
+              </ul>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card fade-in">
+              <div class="service-icon">🤖</div>
+              <h3>AI & Automation</h3>
+              <p class="service-description">
+                Intelligent automation solutions that streamline operations and
+                unlock new opportunities through AI.
+              </p>
+              <ul class="service-features">
+                <li>Process Automation</li>
+                <li>AI-Powered Chatbots</li>
+                <li>Machine Learning Models</li>
+              </ul>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card fade-in">
+              <div class="service-icon">📊</div>
+              <h3>Data Analytics</h3>
+              <p class="service-description">
+                Transform your data into actionable insights with powerful
+                analytics solutions.
+              </p>
+              <ul class="service-features">
+                <li>Business Intelligence Dashboards</li>
+                <li>Data Visualization</li>
+                <li>Data-driven Strategy</li>
+              </ul>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card fade-in">
+              <div class="service-icon">☁️</div>
+              <h3>Cloud Solutions</h3>
+              <p class="service-description">
+                Scalable cloud infrastructure and migration services to optimize
+                performance and reduce costs.
+              </p>
+              <ul class="service-features">
+                <li>Cloud Migration</li>
+                <li>Infrastructure Setup</li>
+                <li>Cloud Security</li>
+                <li>Performance Optimization</li>
+              </ul>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card fade-in">
+              <div class="service-icon">🛡️</div>
+              <h3>IT Support & Maintenance</h3>
+              <p class="service-description">
+                Comprehensive IT support and maintenance services to keep your
+                systems running smoothly and securely.
+              </p>
+              <ul class="service-features">
+                <li>System Maintenance</li>
+                <li>Security Monitoring</li>
+                <li>Performance Tuning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Stack Section -->
+      <section id="tech" class="section tech-stack">
+        <div class="container">
+          <h2 class="section-title">Our Technology Stack</h2>
+          <div class="tech-grid">
+            <div class="tech-item fade-in">
+              <div class="tech-icon">⚛️</div>
+              <h3>React & Next.js</h3>
+            </div>
+            <div class="tech-item fade-in">
+              <div class="tech-icon">🔷</div>
+              <h3>Node.js</h3>
+            </div>
+            <div class="tech-item fade-in">
+              <div class="tech-icon">🐍</div>
+              <h3>Python & AI</h3>
+            </div>
+            <div class="tech-item fade-in">
+              <div class="tech-icon">☁️</div>
+              <h3>AWS & Azure</h3>
+            </div>
+            <div class="tech-item fade-in">
+              <div class="tech-icon">🗄️</div>
+              <h3>MongoDB & SQL</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Section -->
+      <section id="process" class="section process-section">
+        <div class="container">
+          <h2 class="section-title">Our Process</h2>
+          <div class="process-steps">
+            <div class="process-step fade-in">
+              <div class="step-number">1</div>
+              <h3>Discovery & Planning</h3>
+              <p>
+                We understand your business goals and create a detailed project
+                roadmap
+              </p>
+            </div>
+            <div class="process-step fade-in">
+              <div class="step-number">2</div>
+              <h3>Design & Development</h3>
+              <p>
+                Our team builds your solution using the latest technologies and
+                best practices
+              </p>
+            </div>
+            <div class="process-step fade-in">
+              <div class="step-number">3</div>
+              <h3>Testing & Quality</h3>
+              <p>
+                Rigorous testing ensures your solution works perfectly across
+                all devices
+              </p>
+            </div>
+            <div class="process-step fade-in">
+              <div class="step-number">4</div>
+              <h3>Launch & Support</h3>
+              <p>
+                We deploy your solution and provide ongoing support and
+                maintenance
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section id="why-us" class="section">
+        <div class="container">
+          <h2 class="section-title">Why Choose Us</h2>
+          <div class="why-grid">
+            <div class="why-card fade-in">
+              <div class="card-content">
+                <h3>African Expertise</h3>
+                <p>
+                  Deep understanding of local markets combined with global
+                  technological excellence and best practices.
+                </p>
+              </div>
+            </div>
+            <div class="why-card fade-in">
+              <div class="card-content">
+                <h3>Cutting-Edge Technology</h3>
+                <p>
+                  We stay ahead of the curve with the latest technologies and
+                  innovative approaches to problem-solving.
+                </p>
+              </div>
+            </div>
+            <div class="why-card fade-in">
+              <div class="card-content">
+                <h3>Proven Results</h3>
+                <p>
+                  Track record of delivering successful projects that drive
+                  measurable business growth and efficiency.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="container">
+          <h2 class="section-title">Start Your Project</h2>
+          <form
+            class="contact-form"
+            id="contactForm"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden">
+              <label
+                >Don't fill this out if you're human: <input name="bot-field"
+              /></label>
+            </p>
+
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                aria-required="true"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                aria-required="true"
+              />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required aria-required="true">
+                <option value="">Select a service</option>
+                <option value="web-dev">Web Development</option>
+                <option value="mobile-app">Mobile App Development</option>
+                <option value="ai-ml">AI & Machine Learning</option>
+                <option value="cloud">Cloud Solutions</option>
+                <option value="consulting">IT Consulting</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                aria-required="true"
+                placeholder="Tell us about your project..."
+              ></textarea>
+            </div>
+            <button type="submit" class="cta-button">
+              Start Your Project Today →
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <h3>🎉 Thank You!</h3>
+            <p>
+              We've received your message and will contact you within 24 hours.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="contact-info">
+        <p>📧 hello@mediaonafrica.com</p>
+        <p>📞 +27 78 741 4261</p>
+        <p>📍 Johannesburg, South Africa</p>
+        <p>MEDIA ON AFRICA © 2024 | Johannesburg, South Africa</p>
+      
+      <p>
+        <a href="privacy.html" style="color: #2E2E2E; text-decoration: none"
+          >Privacy Policy</a
+        >
+      </p>
+      <p>Pioneering Africa's Digital Revolution</p>
+      </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div
+      id="cookie-consent"
+      style="
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #1a1a2e;
+        padding: 20px;
+        text-align: center;
+        z-index: 10000;
+        border-top: 1px solid #7A1E2C;
+        display: none;
+      "
+    >
+      <p>
+        We use essential cookies to ensure our site works. By continuing, you
+        agree to our
+        <a href="privacy.html" style="color: #7A1E2C">Privacy Policy</a>.
+      </p>
+      <button
+        onclick="acceptCookies()"
+        style="
+          background: #7A1E2C;
+          color: #0a0a16;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 5px;
+          cursor: pointer;
+          margin: 5px;
+        "
+      >
+        Accept
+      </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // Loading screen
+      window.addEventListener("load", function () {
+        setTimeout(() => {
+          document.getElementById("loadingScreen").style.opacity = "0";
+          setTimeout(() => {
+            document.getElementById("loadingScreen").style.display = "none";
+          }, 500);
+        }, 1500);
+      });
+
+      // Smooth scrolling
+      function scrollToSection(sectionId) {
+        document.getElementById(sectionId).scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      function scrollToTop() {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      // Back to top button
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", function () {
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add("visible");
+        } else {
+          backToTop.classList.remove("visible");
+        }
+      });
+
+      // Mobile menu toggle
+      function toggleMobileMenu() {
+        const navLinks = document.getElementById("navLinks");
+        navLinks.classList.toggle("active");
+      }
+
+      // Close mobile menu when clicking on links
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("navLinks").classList.remove("active");
+        });
+      });
+
+      // Form handling
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const submitBtn = this.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+
+          submitBtn.textContent = "Sending...";
+          submitBtn.disabled = true;
+
+          try {
+            const formData = new FormData(this);
+            const response = await fetch("/", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams(formData).toString(),
+            });
+
+            if (response.ok) {
+              document.getElementById("formSuccess").style.display = "block";
+              this.reset();
+              setTimeout(() => {
+                document.getElementById("formSuccess").style.display = "none";
+              }, 5000);
+            }
+          } catch (error) {
+            alert(
+              "Sorry, there was an error. Please email us directly at hello@mediaonafrica.com"
+            );
+          } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }
+        });
+
+      // Live chat function
+      function openChat() {
+        const phoneNumber = "+27 78 741 4261";
+        const message = "Hi Media On Africa, I'm interested in your services!";
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+          message
+        )}`;
+        window.open(whatsappURL, "_blank");
+      }
+
+      // Cookie consent
+      if (!localStorage.getItem("cookiesAccepted")) {
+        document.getElementById("cookie-consent").style.display = "block";
+      }
+
+      function acceptCookies() {
+        localStorage.setItem("cookiesAccepted", "true");
+        document.getElementById("cookie-consent").style.display = "none";
+      }
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Simple particles background
+      function createParticles() {
+        const particlesContainer = document.getElementById("particles");
+        for (let i = 0; i < 30; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+          particle.style.left = Math.random() * 100 + "vw";
+          particle.style.animationDelay = Math.random() * 6 + "s";
+          particlesContainer.appendChild(particle);
+        }
+      }
+
+      createParticles();
+    </script>
+
+    <!-- Non-critical CSS -->
+    <link
+      rel="stylesheet"
+      href="styles.css"
+      media="print"
+      onload="this.media='all'"
+    />
+  </body>
+</html>
